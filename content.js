@@ -29,7 +29,7 @@
     // Feedly's own keyboard shortcut handler receives the same keydown/keyup
     // sequence as a normal single-character shortcut.
     const target = document.activeElement || document.body || document;
-    const code = "Key" + key.toUpperCase();
+    const code = /^[0-9]$/.test(key) ? "Digit" + key : "Key" + key.toUpperCase();
     const options = {
       key,
       code,
@@ -75,7 +75,6 @@
       root.style.top = `${top}px`;
       root.style.right = "auto";
       root.style.transform = "none";
-      settings.position = { left, top };
     } else {
       root.style.left = "auto";
       root.style.right = "22px";
@@ -100,7 +99,7 @@
   function savePosition() {
     const rect = root.getBoundingClientRect();
     settings.position = { left: Math.round(rect.left), top: Math.round(rect.top) };
-    chrome.storage.local.set({ position: settings.position });
+    chrome.storage.local.set({ position: settings.position }).catch(console.warn);
   }
 
   function onPointerDown(event) {

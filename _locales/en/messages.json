@@ -36,7 +36,7 @@
     "description": "Reset button"
   },
   "positionHint": {
-    "message": "On Feedly, drag either button to move the pair. The position is saved automatically.",
+    "message": "Drag any button to move the group. Its position is saved automatically.",
     "description": "Position help"
   },
   "savedStatus": {
@@ -56,11 +56,11 @@
     "description": "Reset status"
   },
   "previousButtonTitle": {
-    "message": "Previous topic ({0})",
+    "message": "Previous topic ($1)",
     "description": "Previous floating button title"
   },
   "nextButtonTitle": {
-    "message": "Next topic ({0})",
+    "message": "Next topic ($1)",
     "description": "Next floating button title"
   },
   "readLabel": {
@@ -68,7 +68,9 @@
     "description": "Read/unread shortcut label"
   },
   "readButtonTitle": {
-    "message": "Mark read / unread ({0})",
+    "message": "Mark read / unread ($1)",
     "description": "Read/unread floating button title"
-  }
+  },
+  "resetPosition": {"message": "Reset position"},
+  "storageError": {"message": "Could not access settings. Please try again."}
 }

@@ -56,11 +56,11 @@
     "description": "重設完成訊息"
   },
   "previousButtonTitle": {
-    "message": "上一個主題（{0}）",
+    "message": "上一個主題（$1）",
     "description": "上一個浮動按鈕提示"
   },
   "nextButtonTitle": {
-    "message": "下一個主題（{0}）",
+    "message": "下一個主題（$1）",
     "description": "下一個浮動按鈕提示"
   },
   "readLabel": {
@@ -68,7 +68,9 @@
     "description": "已讀未讀快捷鍵標籤"
   },
   "readButtonTitle": {
-    "message": "標記已讀／未讀（{0}）",
+    "message": "標記已讀／未讀（$1）",
     "description": "已讀未讀浮動按鈕提示"
-  }
+  },
+  "resetPosition": {"message": "重設位置"},
+  "storageError": {"message": "無法存取設定，請重試。"}
 }

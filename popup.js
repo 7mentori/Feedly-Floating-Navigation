@@ -32,7 +32,15 @@ async function load() {
 }
 
 applyLocalization();
-load();
+const storageError = () => showStatus(message("storageError"), true);
+load().catch(storageError);
+
+document.getElementById("resetPosition").addEventListener("click", async () => {
+  try {
+    await chrome.storage.local.remove("position");
+    showStatus(message("savedStatus"));
+  } catch { storageError(); }
+});
 
 document.getElementById("save").addEventListener("click", async () => {
   const previousKey = clean(previousInput.value);
@@ -46,16 +54,20 @@ document.getElementById("save").addEventListener("click", async () => {
     showStatus(message("duplicateKey"), true);
     return;
   }
-  await chrome.storage.local.set({ previousKey, readKey, nextKey });
-  showStatus(message("savedStatus"));
+  try {
+    await chrome.storage.local.set({ previousKey, readKey, nextKey });
+    showStatus(message("savedStatus"));
+  } catch { storageError(); }
 });
 
 document.getElementById("reset").addEventListener("click", async () => {
   previousInput.value = "k";
   readInput.value = "m";
   nextInput.value = "n";
-  await chrome.storage.local.set({ previousKey: "k", readKey: "m", nextKey: "n" });
-  showStatus(message("resetStatus"));
+  try {
+    await chrome.storage.local.set({ previousKey: "k", readKey: "m", nextKey: "n" });
+    showStatus(message("resetStatus"));
+  } catch { storageError(); }
 });
 
 for (const input of [previousInput, readInput, nextInput]) {
