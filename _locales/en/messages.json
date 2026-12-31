@@ -1,76 +1,182 @@
 {
   "extensionName": {
-    "message": "Feedly Floating Navigation",
-    "description": "Extension name"
+    "message": "Feedly Floating Navigation"
   },
   "extensionDescription": {
-    "message": "Add three draggable floating buttons with customizable shortcuts to Feedly.",
-    "description": "Extension description"
+    "message": "Navigate Feedly with movable buttons, custom shortcuts and reading modes."
   },
-  "actionTitle": {
-    "message": "Feedly Floating Navigation settings",
-    "description": "Toolbar action title"
+  "enabled": {
+    "message": "Enable toolbar"
   },
-  "popupTitle": {
-    "message": "Feedly Floating Navigation",
-    "description": "Popup heading"
+  "buttons": {
+    "message": "Buttons"
   },
-  "popupHint": {
-    "message": "Choose the single-character keyboard shortcuts for the three floating buttons.",
-    "description": "Popup description"
+  "appearance": {
+    "message": "Appearance"
   },
-  "previousLabel": {
-    "message": "Previous topic (top button)",
-    "description": "Previous shortcut label"
+  "advanced": {
+    "message": "Advanced"
   },
-  "nextLabel": {
-    "message": "Next topic (bottom button)",
-    "description": "Next shortcut label"
+  "mode": {
+    "message": "Preset"
   },
-  "saveButton": {
-    "message": "Save settings",
-    "description": "Save button"
+  "original": {
+    "message": "Classic · K M N"
   },
-  "resetButton": {
-    "message": "Reset to K / M / N",
-    "description": "Reset button"
+  "reading": {
+    "message": "Read · K M J"
   },
-  "positionHint": {
-    "message": "Drag any button to move the group. Its position is saved automatically.",
-    "description": "Position help"
+  "selection": {
+    "message": "Select · P M N"
   },
-  "savedStatus": {
-    "message": "Settings saved.",
-    "description": "Saved status"
+  "custom": {
+    "message": "Custom"
   },
-  "invalidKey": {
-    "message": "Enter one English letter or digit for each shortcut.",
-    "description": "Invalid shortcut error"
+  "customKey": {
+    "message": "Shortcut ($1)"
   },
-  "duplicateKey": {
-    "message": "All three shortcuts must be different.",
-    "description": "Duplicate shortcut error"
+  "action_k": {
+    "message": "Open previous ($1)"
   },
-  "resetStatus": {
-    "message": "Shortcuts reset to K / M / N.",
-    "description": "Reset status"
+  "action_j": {
+    "message": "Open next ($1)"
   },
-  "previousButtonTitle": {
-    "message": "Previous topic ($1)",
-    "description": "Previous floating button title"
+  "action_p": {
+    "message": "Select previous ($1)"
   },
-  "nextButtonTitle": {
-    "message": "Next topic ($1)",
-    "description": "Next floating button title"
+  "action_n": {
+    "message": "Select next ($1)"
   },
-  "readLabel": {
-    "message": "Mark read / unread (middle button)",
-    "description": "Read/unread shortcut label"
+  "action_m": {
+    "message": "Read / unread ($1)"
   },
-  "readButtonTitle": {
-    "message": "Mark read / unread ($1)",
-    "description": "Read/unread floating button title"
+  "action_s": {
+    "message": "Read later ($1)"
   },
-  "resetPosition": {"message": "Reset position"},
-  "storageError": {"message": "Could not access settings. Please try again."}
+  "action_v": {
+    "message": "Open original ($1)"
+  },
+  "action_x": {
+    "message": "Mark read and hide ($1)"
+  },
+  "action_r": {
+    "message": "Refresh ($1)"
+  },
+  "action_t": {
+    "message": "Save to board ($1)"
+  },
+  "action_o": {
+    "message": "Open / close ($1)"
+  },
+  "up": {
+    "message": "Move up"
+  },
+  "down": {
+    "message": "Move down"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "add": {
+    "message": "＋ Add button"
+  },
+  "shortcutHint": {
+    "message": "Choose an action or enter A–Z or 0–9. Only Feedly shortcuts work. Drag ⠿ to reorder."
+  },
+  "resetKeys": {
+    "message": "Restore K / M / N"
+  },
+  "size": {
+    "message": "Size"
+  },
+  "gap": {
+    "message": "Spacing"
+  },
+  "opacity": {
+    "message": "Opacity"
+  },
+  "hover": {
+    "message": "On hover"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "auto": {
+    "message": "System"
+  },
+  "light": {
+    "message": "Light"
+  },
+  "dark": {
+    "message": "Dark"
+  },
+  "direction": {
+    "message": "Layout"
+  },
+  "column": {
+    "message": "Vertical"
+  },
+  "row": {
+    "message": "Horizontal"
+  },
+  "shape": {
+    "message": "Shape"
+  },
+  "circle": {
+    "message": "Circle"
+  },
+  "square": {
+    "message": "Rounded square"
+  },
+  "shadow": {
+    "message": "Shadow"
+  },
+  "locked": {
+    "message": "Lock position"
+  },
+  "snap": {
+    "message": "Snap near left or right edge"
+  },
+  "fade": {
+    "message": "Fade after 3 seconds"
+  },
+  "readerOnly": {
+    "message": "Only on /i/ pages"
+  },
+  "sync": {
+    "message": "Sync via Chrome"
+  },
+  "syncHint": {
+    "message": "Position stays on this device. Turning sync off keeps the cloud copy."
+  },
+  "useCloud": {
+    "message": "Replace local settings with synced settings?"
+  },
+  "resetPosition": {
+    "message": "Reset position"
+  },
+  "backup": {
+    "message": "Export JSON"
+  },
+  "restore": {
+    "message": "Import JSON"
+  },
+  "reset": {
+    "message": "Reset local settings"
+  },
+  "saving": {
+    "message": "Saving…"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "storageError": {
+    "message": "Cannot access settings. Try again."
+  },
+  "duplicate": {
+    "message": "Use different shortcuts."
+  },
+  "invalid": {
+    "message": "Invalid key or settings file."
+  }
 }

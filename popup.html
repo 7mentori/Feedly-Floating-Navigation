@@ -2,28 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <title>Feedly Floating Navigation</title>
+  <link rel="stylesheet" href="content.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
+  <header><h1 data-msg="extensionName"></h1><input id="enabled" type="checkbox" data-label="enabled"></header>
+  <nav>
+    <button data-msg="buttons" data-page="commands" aria-pressed="true"></button>
+    <button data-msg="appearance" data-page="style"></button>
+    <button data-msg="advanced" data-page="preferences"></button>
+  </nav>
   <main>
-    <h1 data-i18n="popupTitle"></h1>
-    <p class="hint" data-i18n="popupHint"></p>
-    <label for="previousKey" data-i18n="previousLabel"></label>
-    <input id="previousKey" maxlength="1" autocomplete="off" spellcheck="false">
-    <label for="readKey" data-i18n="readLabel"></label>
-    <input id="readKey" maxlength="1" autocomplete="off" spellcheck="false">
-    <label for="nextKey" data-i18n="nextLabel"></label>
-    <input id="nextKey" maxlength="1" autocomplete="off" spellcheck="false">
-    <div class="actions">
-      <button id="save" class="primary" data-i18n="saveButton"></button>
-      <button id="reset" class="secondary" data-i18n="resetButton"></button>
-    </div>
-    <button id="resetPosition" class="secondary" data-i18n="resetPosition"></button>
-    <p id="status" role="status" aria-live="polite"></p>
-    <p class="footnote" data-i18n="positionHint"></p>
+    <section id="commands">
+      <label><span data-msg="mode"></span><select id="mode"></select></label>
+      <div id="list"></div>
+      <button id="add" data-msg="add"></button>
+      <p data-msg="shortcutHint"></p>
+      <button id="resetKeys" data-msg="resetKeys"></button>
+    </section>
+    <section id="style" hidden>
+      <div class="preview"><div id="ffn-root" inert></div></div>
+      <div id="ranges"></div>
+      <div id="choices"></div>
+      <div id="appearanceFlags"></div>
+    </section>
+    <section id="preferences" hidden>
+      <div id="flags"></div>
+      <label><span data-msg="sync"></span><input type="checkbox" id="sync"></label>
+      <p data-msg="syncHint"></p>
+      <button id="resetPosition" data-msg="resetPosition"></button>
+      <div class="tools">
+        <button id="backup" data-msg="backup"></button>
+        <button id="restore" data-msg="restore"></button>
+        <input type="file" id="file" accept=".json" hidden>
+      </div>
+      <button id="reset" data-msg="reset"></button>
+    </section>
   </main>
+  <footer><span id="status" role="status"></span><small>1.3.0 β1</small></footer>
+  <script src="settings.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

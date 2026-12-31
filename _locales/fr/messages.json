@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "Navigation flottante Feedly"
+  },
+  "extensionDescription": {
+    "message": "Parcourez Feedly avec des boutons mobiles et des raccourcis personnalisés."
+  },
+  "enabled": {
+    "message": "Activer la barre"
+  },
+  "buttons": {
+    "message": "Boutons"
+  },
+  "appearance": {
+    "message": "Apparence"
+  },
+  "advanced": {
+    "message": "Avancé"
+  },
+  "mode": {
+    "message": "Mode"
+  },
+  "original": {
+    "message": "Classique · K M N"
+  },
+  "reading": {
+    "message": "Lecture · K M J"
+  },
+  "selection": {
+    "message": "Sélection · P M N"
+  },
+  "custom": {
+    "message": "Personnalisé"
+  },
+  "customKey": {
+    "message": "Raccourci ($1)"
+  },
+  "action_k": {
+    "message": "Ouvrir le précédent ($1)"
+  },
+  "action_j": {
+    "message": "Ouvrir le suivant ($1)"
+  },
+  "action_p": {
+    "message": "Sélectionner le précédent ($1)"
+  },
+  "action_n": {
+    "message": "Sélectionner le suivant ($1)"
+  },
+  "action_m": {
+    "message": "Lu / non lu ($1)"
+  },
+  "action_s": {
+    "message": "Lire plus tard ($1)"
+  },
+  "action_v": {
+    "message": "Voir l’original ($1)"
+  },
+  "action_x": {
+    "message": "Marquer lu et masquer ($1)"
+  },
+  "action_r": {
+    "message": "Actualiser ($1)"
+  },
+  "action_t": {
+    "message": "Ajouter au tableau ($1)"
+  },
+  "action_o": {
+    "message": "Ouvrir / fermer ($1)"
+  },
+  "up": {
+    "message": "Monter"
+  },
+  "down": {
+    "message": "Descendre"
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "add": {
+    "message": "＋ Ajouter un bouton"
+  },
+  "shortcutHint": {
+    "message": "Choisissez une action ou tapez A–Z ou 0–9. Seuls les raccourcis Feedly fonctionnent. Glissez ⠿ pour trier."
+  },
+  "resetKeys": {
+    "message": "Rétablir K / M / N"
+  },
+  "size": {
+    "message": "Taille"
+  },
+  "gap": {
+    "message": "Espacement"
+  },
+  "opacity": {
+    "message": "Opacité"
+  },
+  "hover": {
+    "message": "Au survol"
+  },
+  "theme": {
+    "message": "Thème"
+  },
+  "auto": {
+    "message": "Système"
+  },
+  "light": {
+    "message": "Clair"
+  },
+  "dark": {
+    "message": "Sombre"
+  },
+  "direction": {
+    "message": "Disposition"
+  },
+  "column": {
+    "message": "Verticale"
+  },
+  "row": {
+    "message": "Horizontale"
+  },
+  "shape": {
+    "message": "Forme"
+  },
+  "circle": {
+    "message": "Cercle"
+  },
+  "square": {
+    "message": "Carré arrondi"
+  },
+  "shadow": {
+    "message": "Ombre"
+  },
+  "locked": {
+    "message": "Verrouiller la position"
+  },
+  "snap": {
+    "message": "Aligner près des bords latéraux"
+  },
+  "fade": {
+    "message": "Atténuer après 3 secondes"
+  },
+  "readerOnly": {
+    "message": "Uniquement sur les pages /i/"
+  },
+  "sync": {
+    "message": "Synchroniser via Chrome"
+  },
+  "syncHint": {
+    "message": "La position reste locale. Désactiver la synchronisation conserve la copie distante."
+  },
+  "useCloud": {
+    "message": "Remplacer les réglages locaux par la copie synchronisée ?"
+  },
+  "resetPosition": {
+    "message": "Réinitialiser la position"
+  },
+  "backup": {
+    "message": "Exporter JSON"
+  },
+  "restore": {
+    "message": "Importer JSON"
+  },
+  "reset": {
+    "message": "Réinitialiser les réglages locaux"
+  },
+  "saving": {
+    "message": "Enregistrement…"
+  },
+  "saved": {
+    "message": "Enregistré"
+  },
+  "storageError": {
+    "message": "Réglages inaccessibles. Réessayez."
+  },
+  "duplicate": {
+    "message": "Raccourci déjà utilisé."
+  },
+  "invalid": {
+    "message": "Touche ou fichier invalide."
+  }
+}

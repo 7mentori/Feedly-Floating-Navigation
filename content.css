@@ -1,69 +1,53 @@
 #ffn-root {
   position: fixed;
   z-index: 2147483647;
-  right: 22px;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 0;
+  top: 0;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 3px;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-  cursor: grab;
-}
-#ffn-root.ffn-pressed { cursor: grabbing; }
-#ffn-root .ffn-button {
-  appearance: none;
-  -webkit-appearance: none;
+  width: max-content;
+  height: max-content;
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - 8px);
+  flex-wrap: wrap;
   box-sizing: border-box;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  margin: 0;
-  border: 1px solid rgba(120, 120, 120, 0.22);
-  border-radius: 50%;
-  background: rgba(35, 38, 43, 0.16);
-  color: rgba(255, 255, 255, 0.88);
+  padding: 4px;
+  user-select: none;
+  touch-action: none;
+  transition: opacity .2s;
+  --surface: #f7faf9;
+  --ink: #152e29;
+}
+#ffn-root[hidden] { display: none; }
+#ffn-root.idle:not(:hover, :focus-within, .moving) { opacity: .24; }
+#ffn-root[data-theme="dark"] { --surface: #1d302c; --ink: white; }
+@media (prefers-color-scheme: dark) {
+  #ffn-root[data-theme="auto"] { --surface: #1d302c; --ink: white; }
+}
+#ffn-root button {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
   display: grid;
   place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  font: 600 calc(var(--size) * .4)/1 Arial, sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid #78958c70;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  opacity: var(--opacity);
   cursor: grab;
-  outline: none;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.10);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  transition: background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+  transition: opacity .15s, transform .12s;
 }
-#ffn-root .ffn-button:hover,
-#ffn-root .ffn-button:focus-visible {
-  background: rgba(35, 38, 43, 0.48);
-  border-color: rgba(120, 120, 120, 0.45);
-}
-#ffn-root .ffn-button:active { background: rgba(35, 38, 43, 0.62); }
-#ffn-root .ffn-button svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-@media (prefers-color-scheme: light) {
-  #ffn-root .ffn-button {
-    color: rgba(30, 34, 39, 0.78);
-    background: rgba(255, 255, 255, 0.22);
-    border-color: rgba(60, 60, 60, 0.18);
-  }
-  #ffn-root .ffn-button:hover,
-  #ffn-root .ffn-button:focus-visible {
-    background: rgba(255, 255, 255, 0.72);
-  }
-}
-
-#ffn-root .ffn-letter-button {
-  font: 600 16px/1 Arial, sans-serif;
-  letter-spacing: 0;
+#ffn-root[data-locked="true"] button { cursor: pointer; }
+#ffn-root.moving button { cursor: grabbing; }
+#ffn-root button:is(:hover, :focus-visible) { opacity: var(--hover); }
+#ffn-root button:focus-visible { outline: 3px solid #00ad77; outline-offset: 1px; }
+#ffn-root:not(.moving) button:active { transform: scale(.91); }
+@media (prefers-reduced-motion: reduce) {
+  #ffn-root, #ffn-root button { transition: none; }
+  #ffn-root:not(.moving) button:active { transform: none; }
 }

@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "Feedly フローティングナビ"
+  },
+  "extensionDescription": {
+    "message": "移動できるボタンとショートカットで Feedly を快適に閲覧できます。"
+  },
+  "enabled": {
+    "message": "ツールバーを表示"
+  },
+  "buttons": {
+    "message": "ボタン"
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "advanced": {
+    "message": "詳細"
+  },
+  "mode": {
+    "message": "プリセット"
+  },
+  "original": {
+    "message": "従来 · K M N"
+  },
+  "reading": {
+    "message": "開いて読む · K M J"
+  },
+  "selection": {
+    "message": "選択 · P M N"
+  },
+  "custom": {
+    "message": "カスタム"
+  },
+  "customKey": {
+    "message": "キー（$1）"
+  },
+  "action_k": {
+    "message": "前の記事を開く（$1）"
+  },
+  "action_j": {
+    "message": "次の記事を開く（$1）"
+  },
+  "action_p": {
+    "message": "前の記事を選択（$1）"
+  },
+  "action_n": {
+    "message": "次の記事を選択（$1）"
+  },
+  "action_m": {
+    "message": "既読／未読（$1）"
+  },
+  "action_s": {
+    "message": "後で読む（$1）"
+  },
+  "action_v": {
+    "message": "元の記事を開く（$1）"
+  },
+  "action_x": {
+    "message": "既読にして隠す（$1）"
+  },
+  "action_r": {
+    "message": "更新（$1）"
+  },
+  "action_t": {
+    "message": "ボードに保存（$1）"
+  },
+  "action_o": {
+    "message": "開く／閉じる（$1）"
+  },
+  "up": {
+    "message": "上へ"
+  },
+  "down": {
+    "message": "下へ"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "add": {
+    "message": "＋ ボタンを追加"
+  },
+  "shortcutHint": {
+    "message": "操作を選ぶか A–Z、0–9 を入力します。Feedly 対応キーのみ有効です。⠿ で並べ替えます。"
+  },
+  "resetKeys": {
+    "message": "K / M / N に戻す"
+  },
+  "size": {
+    "message": "サイズ"
+  },
+  "gap": {
+    "message": "間隔"
+  },
+  "opacity": {
+    "message": "不透明度"
+  },
+  "hover": {
+    "message": "ホバー時"
+  },
+  "theme": {
+    "message": "テーマ"
+  },
+  "auto": {
+    "message": "システム"
+  },
+  "light": {
+    "message": "ライト"
+  },
+  "dark": {
+    "message": "ダーク"
+  },
+  "direction": {
+    "message": "配置"
+  },
+  "column": {
+    "message": "縦"
+  },
+  "row": {
+    "message": "横"
+  },
+  "shape": {
+    "message": "形状"
+  },
+  "circle": {
+    "message": "円"
+  },
+  "square": {
+    "message": "角丸四角"
+  },
+  "shadow": {
+    "message": "影"
+  },
+  "locked": {
+    "message": "位置を固定"
+  },
+  "snap": {
+    "message": "左右の端に吸着"
+  },
+  "fade": {
+    "message": "3 秒後に薄くする"
+  },
+  "readerOnly": {
+    "message": "/i/ ページのみ表示"
+  },
+  "sync": {
+    "message": "Chrome で同期"
+  },
+  "syncHint": {
+    "message": "位置は端末にのみ保存します。同期を切ってもクラウドの設定は残ります。"
+  },
+  "useCloud": {
+    "message": "同期済みの設定で上書きしますか？"
+  },
+  "resetPosition": {
+    "message": "位置をリセット"
+  },
+  "backup": {
+    "message": "JSON を出力"
+  },
+  "restore": {
+    "message": "JSON を読み込む"
+  },
+  "reset": {
+    "message": "端末の設定をリセット"
+  },
+  "saving": {
+    "message": "保存中…"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "storageError": {
+    "message": "設定にアクセスできません。再試行してください。"
+  },
+  "duplicate": {
+    "message": "キーが重複しています。"
+  },
+  "invalid": {
+    "message": "キーまたは設定ファイルが無効です。"
+  }
+}

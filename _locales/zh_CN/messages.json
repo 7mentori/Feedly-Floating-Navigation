@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "Feedly 悬浮导航"
+  },
+  "extensionDescription": {
+    "message": "使用可拖动按钮、自定义快捷键和阅读模式浏览 Feedly。"
+  },
+  "enabled": {
+    "message": "启用工具栏"
+  },
+  "buttons": {
+    "message": "按钮"
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "advanced": {
+    "message": "高级"
+  },
+  "mode": {
+    "message": "阅读模式"
+  },
+  "original": {
+    "message": "经典 · K M N"
+  },
+  "reading": {
+    "message": "展开阅读 · K M J"
+  },
+  "selection": {
+    "message": "列表选择 · P M N"
+  },
+  "custom": {
+    "message": "自定义"
+  },
+  "customKey": {
+    "message": "快捷键（$1）"
+  },
+  "action_k": {
+    "message": "展开上一篇（$1）"
+  },
+  "action_j": {
+    "message": "展开下一篇（$1）"
+  },
+  "action_p": {
+    "message": "选择上一篇（$1）"
+  },
+  "action_n": {
+    "message": "选择下一篇（$1）"
+  },
+  "action_m": {
+    "message": "已读／未读（$1）"
+  },
+  "action_s": {
+    "message": "稍后阅读（$1）"
+  },
+  "action_v": {
+    "message": "打开原文（$1）"
+  },
+  "action_x": {
+    "message": "已读并隐藏（$1）"
+  },
+  "action_r": {
+    "message": "刷新（$1）"
+  },
+  "action_t": {
+    "message": "保存到看板（$1）"
+  },
+  "action_o": {
+    "message": "展开／收起（$1）"
+  },
+  "up": {
+    "message": "上移"
+  },
+  "down": {
+    "message": "下移"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "add": {
+    "message": "＋ 添加按钮"
+  },
+  "shortcutHint": {
+    "message": "选择功能或输入 A–Z、0–9。仅 Feedly 支持的快捷键有效。拖动 ⠿ 排序。"
+  },
+  "resetKeys": {
+    "message": "恢复 K / M / N"
+  },
+  "size": {
+    "message": "大小"
+  },
+  "gap": {
+    "message": "间距"
+  },
+  "opacity": {
+    "message": "不透明度"
+  },
+  "hover": {
+    "message": "鼠标悬停"
+  },
+  "theme": {
+    "message": "主题"
+  },
+  "auto": {
+    "message": "跟随系统"
+  },
+  "light": {
+    "message": "浅色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "direction": {
+    "message": "排列方向"
+  },
+  "column": {
+    "message": "垂直"
+  },
+  "row": {
+    "message": "水平"
+  },
+  "shape": {
+    "message": "形状"
+  },
+  "circle": {
+    "message": "圆形"
+  },
+  "square": {
+    "message": "圆角方形"
+  },
+  "shadow": {
+    "message": "阴影"
+  },
+  "locked": {
+    "message": "锁定位置"
+  },
+  "snap": {
+    "message": "靠近左右边缘时吸附"
+  },
+  "fade": {
+    "message": "空闲 3 秒后淡化"
+  },
+  "readerOnly": {
+    "message": "仅在 /i/ 阅读页面显示"
+  },
+  "sync": {
+    "message": "通过 Chrome 同步"
+  },
+  "syncHint": {
+    "message": "位置只保存在本机。关闭同步会保留云端副本。"
+  },
+  "useCloud": {
+    "message": "用云端设置替换本机设置？"
+  },
+  "resetPosition": {
+    "message": "重置位置"
+  },
+  "backup": {
+    "message": "导出 JSON"
+  },
+  "restore": {
+    "message": "导入 JSON"
+  },
+  "reset": {
+    "message": "重置本机所有设置"
+  },
+  "saving": {
+    "message": "保存中…"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "storageError": {
+    "message": "无法访问设置，请重试。"
+  },
+  "duplicate": {
+    "message": "快捷键不能重复。"
+  },
+  "invalid": {
+    "message": "无效的按键或设置文件。"
+  }
+}

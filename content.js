@@ -1,186 +1,115 @@
 (() => {
   if (window.__feedlyFloatingNavigationLoaded) return;
   window.__feedlyFloatingNavigationLoaded = true;
-
-  const DEFAULTS = { previousKey: "k", readKey: "m", nextKey: "n", position: null };
-  const STORAGE_KEYS = ["previousKey", "readKey", "nextKey", "position"];
-
-  const normalizeKey = (value, fallback) => {
-    const v = String(value || "").trim();
-    return v.length === 1 ? v.toLowerCase() : fallback;
-  };
-
-  const loadSettings = async () => {
-    try {
-      const stored = await chrome.storage.local.get(STORAGE_KEYS);
-      return {
-        previousKey: normalizeKey(stored.previousKey, DEFAULTS.previousKey),
-        readKey: normalizeKey(stored.readKey, DEFAULTS.readKey),
-        nextKey: normalizeKey(stored.nextKey, DEFAULTS.nextKey),
-        position: stored.position && Number.isFinite(stored.position.left) &&
-                  Number.isFinite(stored.position.top) ? stored.position : null
-      };
-    } catch (_) {
-      return { ...DEFAULTS };
-    }
-  };
-
-  const fireShortcut = (key) => {
-    // Feedly's own keyboard shortcut handler receives the same keydown/keyup
-    // sequence as a normal single-character shortcut.
-    const target = document.activeElement || document.body || document;
-    const code = /^[0-9]$/.test(key) ? "Digit" + key : "Key" + key.toUpperCase();
-    const options = {
-      key,
-      code,
-      bubbles: true,
-      cancelable: true,
-      composed: true
-    };
-    target.dispatchEvent(new KeyboardEvent("keydown", options));
-    target.dispatchEvent(new KeyboardEvent("keyup", options));
-  };
-
   const root = document.createElement("div");
   root.id = "ffn-root";
-  root.innerHTML = `
-    <button class="ffn-button" type="button" data-direction="previous"
-      aria-label="" title=""></button>
-    <button class="ffn-button ffn-letter-button" type="button" data-direction="read"
-      aria-label="" title="">M</button>
-    <button class="ffn-button" type="button" data-direction="next"
-      aria-label="" title=""></button>
-  `;
-  document.documentElement.appendChild(root);
+  root.hidden = true;
+  document.documentElement.append(root);
+  let options = FFN.defaults;
+  let position, drag, frame, idleTimer, revision = 0;
+  let suppressedPointer = null;
 
-  const previousButton = root.querySelector('[data-direction="previous"]');
-  const readButton = root.querySelector('[data-direction="read"]');
-  const nextButton = root.querySelector('[data-direction="next"]');
-  previousButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>';
-  nextButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>';
-
-  let settings = { ...DEFAULTS };
-  let drag = null;
-  let moved = false;
-  let suppressClickUntil = 0;
-
-  const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-
-  function applyPosition(position) {
-    if (position) {
-      const rect = root.getBoundingClientRect();
-      const left = clamp(position.left, 4, window.innerWidth - rect.width - 4);
-      const top = clamp(position.top, 4, window.innerHeight - rect.height - 4);
-      root.style.left = `${left}px`;
-      root.style.top = `${top}px`;
-      root.style.right = "auto";
-      root.style.transform = "none";
-    } else {
-      root.style.left = "auto";
-      root.style.right = "22px";
-      root.style.top = "50%";
-      root.style.transform = "translateY(-50%)";
+  function fireShortcut(key) {
+    const focused = document.activeElement;
+    if (focused?.matches("input, textarea, select, [role=textbox]") || focused?.isContentEditable) return;
+    const target = focused || document.body;
+    for (const type of ["keydown", "keyup"]) {
+      target.dispatchEvent(new KeyboardEvent(type, {
+        key, code: FFN.keyCode(key), bubbles: true, cancelable: true, composed: true
+      }));
     }
   }
 
-  function updateTitles() {
-    const previousKey = settings.previousKey.toUpperCase();
-    const readKey = settings.readKey.toUpperCase();
-    const nextKey = settings.nextKey.toUpperCase();
-    previousButton.title = chrome.i18n.getMessage("previousButtonTitle", previousKey);
-    previousButton.setAttribute("aria-label", previousButton.title);
-    readButton.textContent = readKey;
-    readButton.title = chrome.i18n.getMessage("readButtonTitle", readKey);
-    readButton.setAttribute("aria-label", readButton.title);
-    nextButton.title = chrome.i18n.getMessage("nextButtonTitle", nextKey);
-    nextButton.setAttribute("aria-label", nextButton.title);
+  function wake() {
+    clearTimeout(idleTimer);
+    root.classList.remove("idle");
+    if (options.fade) idleTimer = setTimeout(() => root.classList.add("idle"), 3000);
   }
 
-  function savePosition() {
-    const rect = root.getBoundingClientRect();
-    settings.position = { left: Math.round(rect.left), top: Math.round(rect.top) };
-    chrome.storage.local.set({ position: settings.position }).catch(console.warn);
+  function move(pos, rect = root.getBoundingClientRect()) {
+    const { left, top } = FFN.coords(pos, innerWidth, innerHeight, rect.width, rect.height);
+    root.style.left = left + "px";
+    root.style.top = top + "px";
   }
 
-  function onPointerDown(event) {
-    if (event.button !== 0) return;
-    const rect = root.getBoundingClientRect();
-    drag = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      left: rect.left,
-      top: rect.top
-    };
-    moved = false;
-    root.classList.add("ffn-pressed");
-    event.preventDefault();
-  }
-
-  root.addEventListener("pointerdown", onPointerDown);
-
-  window.addEventListener("pointermove", (event) => {
-    if (!drag || event.pointerId !== drag.pointerId) return;
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-    if (!moved && Math.hypot(dx, dy) < 5) return;
-    moved = true;
-    const rect = root.getBoundingClientRect();
-    const left = clamp(drag.left + dx, 4, window.innerWidth - rect.width - 4);
-    const top = clamp(drag.top + dy, 4, window.innerHeight - rect.height - 4);
-    root.style.left = `${left}px`;
-    root.style.top = `${top}px`;
-    root.style.right = "auto";
-    root.style.transform = "none";
-  }, true);
-
-  function endDrag(event) {
-    if (!drag || (event && event.pointerId !== undefined && event.pointerId !== drag.pointerId)) return;
-    if (moved) {
-      savePosition();
-      suppressClickUntil = Date.now() + 250;
-    }
+  function layout() {
+    cancelAnimationFrame(frame);
     drag = null;
-    root.classList.remove("ffn-pressed");
+    root.classList.remove("moving");
+    root.hidden = !options.enabled || (options.readerOnly && !/^\/i(?:\/|$)/.test(location.pathname));
+    if (!root.hidden) move(position);
   }
-  window.addEventListener("pointerup", endDrag, true);
-  window.addEventListener("pointercancel", endDrag, true);
 
-  previousButton.addEventListener("click", (event) => {
-    if (Date.now() < suppressClickUntil) return;
-    event.stopPropagation();
-    fireShortcut(settings.previousKey);
-  });
-  readButton.addEventListener("click", (event) => {
-    if (Date.now() < suppressClickUntil) return;
-    event.stopPropagation();
-    fireShortcut(settings.readKey);
-  });
-  nextButton.addEventListener("click", (event) => {
-    if (Date.now() < suppressClickUntil) return;
-    event.stopPropagation();
-    fireShortcut(settings.nextKey);
-  });
-
-  window.addEventListener("resize", () => {
-    if (settings.position) applyPosition(settings.position);
-  });
-
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local") return;
-    if (changes.previousKey) settings.previousKey = normalizeKey(changes.previousKey.newValue, DEFAULTS.previousKey);
-    if (changes.readKey) settings.readKey = normalizeKey(changes.readKey.newValue, DEFAULTS.readKey);
-    if (changes.nextKey) settings.nextKey = normalizeKey(changes.nextKey.newValue, DEFAULTS.nextKey);
-    if (changes.position) {
-      settings.position = changes.position.newValue || null;
-      applyPosition(settings.position);
+  async function reload() {
+    const id = ++revision;
+    try {
+      const state = await FFN.load();
+      if (revision !== id) return;
+      options = state.options;
+      position = state.position;
+      FFN.render(root, options);
+      layout();
+      wake();
+    } catch (error) {
+      console.warn("Feedly Floating Navigation", error);
     }
-    updateTitles();
+  }
+
+  root.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    suppressedPointer = null;
+    wake();
+    if (options.locked) return;
+    const target = e.target.closest("button") || root;
+    target.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, rect: root.getBoundingClientRect() };
   });
 
-  loadSettings().then((loaded) => {
-    settings = loaded;
-    applyPosition(settings.position);
-    updateTitles();
+  root.addEventListener("pointermove", e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.next && Math.hypot(dx, dy) < 5) return;
+    root.classList.add("moving");
+    drag.next = { left: drag.rect.left + dx, top: drag.rect.top + dy };
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => move(drag.next, drag.rect));
   });
+
+  root.addEventListener("pointerup", e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (drag.next) {
+      suppressedPointer = e.pointerId;
+      const { width, height } = drag.rect;
+      const { left, top } = FFN.coords(drag.next, innerWidth, innerHeight, width, height);
+      position = FFN.anchor(left, top, innerWidth, innerHeight, width, height, options.snap);
+      chrome.storage.local.set({ position }).catch(console.warn);
+    }
+    layout();
+    wake();
+  });
+
+  for (const type of ["pointercancel", "lostpointercapture"]) {
+    root.addEventListener(type, e => { if (drag?.id === e.pointerId) layout(); });
+  }
+  window.addEventListener("blur", () => { if (drag) layout(); });
+  root.addEventListener("click", event => {
+    event.stopPropagation();
+    const button = event.target.closest("button");
+    if (!button || (event.detail && suppressedPointer === event.pointerId)) return;
+    wake();
+    fireShortcut(button.dataset.key);
+  });
+  root.addEventListener("pointerenter", wake);
+  root.addEventListener("pointerleave", wake);
+  root.addEventListener("focusout", wake);
+  window.addEventListener("resize", layout);
+  window.addEventListener("popstate", layout);
+  window.navigation?.addEventListener("currententrychange", layout);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && Object.keys(changes).length === 1 && changes.position) {
+      position = changes.position.newValue;
+      if (!drag) move(position);
+    } else if (area === "local" || area === "sync") reload();
+  });
+  reload();
 })();

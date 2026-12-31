@@ -1,76 +1,182 @@
 {
   "extensionName": {
-    "message": "Feedly 浮動導覽",
-    "description": "擴充功能名稱"
+    "message": "Feedly 浮動導覽"
   },
   "extensionDescription": {
-    "message": "在 Feedly 加入三個可拖曳、可自訂快捷鍵的浮動按鈕。",
-    "description": "擴充功能說明"
+    "message": "使用可拖曳按鈕、自訂快捷鍵和閱讀模式瀏覽 Feedly。"
   },
-  "actionTitle": {
-    "message": "Feedly 浮動導覽設定",
-    "description": "工具列按鈕提示"
+  "enabled": {
+    "message": "啟用工具列"
   },
-  "popupTitle": {
-    "message": "Feedly 浮動導覽",
-    "description": "設定視窗標題"
+  "buttons": {
+    "message": "按鈕"
   },
-  "popupHint": {
-    "message": "設定三個浮動按鈕要送出的單一英文字母或數字快捷鍵。",
-    "description": "設定說明"
+  "appearance": {
+    "message": "外觀"
   },
-  "previousLabel": {
-    "message": "上一個主題（上方按鈕）",
-    "description": "上一個快捷鍵標籤"
+  "advanced": {
+    "message": "進階"
   },
-  "nextLabel": {
-    "message": "下一個主題（下方按鈕）",
-    "description": "下一個快捷鍵標籤"
+  "mode": {
+    "message": "閱讀模式"
   },
-  "saveButton": {
-    "message": "儲存設定",
-    "description": "儲存按鈕"
+  "original": {
+    "message": "經典 · K M N"
   },
-  "resetButton": {
-    "message": "恢復 K / M / N",
-    "description": "重設按鈕"
+  "reading": {
+    "message": "展開閱讀 · K M J"
   },
-  "positionHint": {
-    "message": "在 Feedly 頁面按住任一按鈕拖曳，即可移動整組按鈕；位置會自動記憶。",
-    "description": "位置說明"
+  "selection": {
+    "message": "清單選取 · P M N"
   },
-  "savedStatus": {
-    "message": "設定已儲存。",
-    "description": "儲存成功訊息"
+  "custom": {
+    "message": "自訂"
   },
-  "invalidKey": {
-    "message": "請為每個按鈕輸入一個英文字母或數字。",
-    "description": "快捷鍵格式錯誤"
+  "customKey": {
+    "message": "快捷鍵（$1）"
   },
-  "duplicateKey": {
-    "message": "三個快捷鍵不能重複。",
-    "description": "快捷鍵重複錯誤"
+  "action_k": {
+    "message": "展開上一篇（$1）"
   },
-  "resetStatus": {
-    "message": "已恢復預設 K / M / N。",
-    "description": "重設完成訊息"
+  "action_j": {
+    "message": "展開下一篇（$1）"
   },
-  "previousButtonTitle": {
-    "message": "上一個主題（$1）",
-    "description": "上一個浮動按鈕提示"
+  "action_p": {
+    "message": "選取上一篇（$1）"
   },
-  "nextButtonTitle": {
-    "message": "下一個主題（$1）",
-    "description": "下一個浮動按鈕提示"
+  "action_n": {
+    "message": "選取下一篇（$1）"
   },
-  "readLabel": {
-    "message": "標記已讀／未讀（中間按鈕）",
-    "description": "已讀未讀快捷鍵標籤"
+  "action_m": {
+    "message": "已讀／未讀（$1）"
   },
-  "readButtonTitle": {
-    "message": "標記已讀／未讀（$1）",
-    "description": "已讀未讀浮動按鈕提示"
+  "action_s": {
+    "message": "稍後閱讀（$1）"
   },
-  "resetPosition": {"message": "重設位置"},
-  "storageError": {"message": "無法存取設定，請重試。"}
+  "action_v": {
+    "message": "開啟原文（$1）"
+  },
+  "action_x": {
+    "message": "已讀並隱藏（$1）"
+  },
+  "action_r": {
+    "message": "重新整理（$1）"
+  },
+  "action_t": {
+    "message": "儲存至看板（$1）"
+  },
+  "action_o": {
+    "message": "展開／收合（$1）"
+  },
+  "up": {
+    "message": "上移"
+  },
+  "down": {
+    "message": "下移"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "add": {
+    "message": "＋ 新增按鈕"
+  },
+  "shortcutHint": {
+    "message": "選擇功能或輸入 A–Z、0–9。僅 Feedly 支援的快捷鍵有效。拖曳 ⠿ 可排序。"
+  },
+  "resetKeys": {
+    "message": "恢復 K / M / N"
+  },
+  "size": {
+    "message": "大小"
+  },
+  "gap": {
+    "message": "間距"
+  },
+  "opacity": {
+    "message": "不透明度"
+  },
+  "hover": {
+    "message": "滑鼠移入"
+  },
+  "theme": {
+    "message": "主題"
+  },
+  "auto": {
+    "message": "跟隨系統"
+  },
+  "light": {
+    "message": "淺色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "direction": {
+    "message": "排列方向"
+  },
+  "column": {
+    "message": "垂直"
+  },
+  "row": {
+    "message": "水平"
+  },
+  "shape": {
+    "message": "形狀"
+  },
+  "circle": {
+    "message": "圓形"
+  },
+  "square": {
+    "message": "圓角方形"
+  },
+  "shadow": {
+    "message": "陰影"
+  },
+  "locked": {
+    "message": "鎖定位置"
+  },
+  "snap": {
+    "message": "靠近左右邊緣時吸附"
+  },
+  "fade": {
+    "message": "閒置 3 秒後淡化"
+  },
+  "readerOnly": {
+    "message": "僅在 /i/ 閱讀頁面顯示"
+  },
+  "sync": {
+    "message": "透過 Chrome 同步"
+  },
+  "syncHint": {
+    "message": "位置只存在本機。關閉同步會保留雲端副本。"
+  },
+  "useCloud": {
+    "message": "使用雲端設定取代本機設定？"
+  },
+  "resetPosition": {
+    "message": "重設位置"
+  },
+  "backup": {
+    "message": "匯出 JSON"
+  },
+  "restore": {
+    "message": "匯入 JSON"
+  },
+  "reset": {
+    "message": "重設本機所有設定"
+  },
+  "saving": {
+    "message": "儲存中…"
+  },
+  "saved": {
+    "message": "已儲存"
+  },
+  "storageError": {
+    "message": "無法存取設定，請重試。"
+  },
+  "duplicate": {
+    "message": "快捷鍵不能重複。"
+  },
+  "invalid": {
+    "message": "無效的按鍵或設定檔。"
+  }
 }

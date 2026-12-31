@@ -1,0 +1,182 @@
+{
+  "extensionName": {
+    "message": "Feedly 플로팅 탐색"
+  },
+  "extensionDescription": {
+    "message": "이동식 버튼과 단축키로 Feedly를 탐색하세요."
+  },
+  "enabled": {
+    "message": "도구 모음 표시"
+  },
+  "buttons": {
+    "message": "버튼"
+  },
+  "appearance": {
+    "message": "모양"
+  },
+  "advanced": {
+    "message": "고급"
+  },
+  "mode": {
+    "message": "프리셋"
+  },
+  "original": {
+    "message": "기본 · K M N"
+  },
+  "reading": {
+    "message": "펼쳐 읽기 · K M J"
+  },
+  "selection": {
+    "message": "선택 · P M N"
+  },
+  "custom": {
+    "message": "사용자 지정"
+  },
+  "customKey": {
+    "message": "단축키 ($1)"
+  },
+  "action_k": {
+    "message": "이전 글 열기 ($1)"
+  },
+  "action_j": {
+    "message": "다음 글 열기 ($1)"
+  },
+  "action_p": {
+    "message": "이전 글 선택 ($1)"
+  },
+  "action_n": {
+    "message": "다음 글 선택 ($1)"
+  },
+  "action_m": {
+    "message": "읽음 전환 ($1)"
+  },
+  "action_s": {
+    "message": "나중에 읽기 ($1)"
+  },
+  "action_v": {
+    "message": "원문 열기 ($1)"
+  },
+  "action_x": {
+    "message": "읽고 숨기기 ($1)"
+  },
+  "action_r": {
+    "message": "새로고침 ($1)"
+  },
+  "action_t": {
+    "message": "보드에 저장 ($1)"
+  },
+  "action_o": {
+    "message": "열기 / 닫기 ($1)"
+  },
+  "up": {
+    "message": "위로"
+  },
+  "down": {
+    "message": "아래로"
+  },
+  "remove": {
+    "message": "삭제"
+  },
+  "add": {
+    "message": "＋ 버튼 추가"
+  },
+  "shortcutHint": {
+    "message": "기능을 선택하거나 A–Z, 0–9를 입력하세요. Feedly 단축키만 작동합니다. ⠿을 끌어 정렬하세요."
+  },
+  "resetKeys": {
+    "message": "K / M / N 복원"
+  },
+  "size": {
+    "message": "크기"
+  },
+  "gap": {
+    "message": "간격"
+  },
+  "opacity": {
+    "message": "불투명도"
+  },
+  "hover": {
+    "message": "마우스 오버"
+  },
+  "theme": {
+    "message": "테마"
+  },
+  "auto": {
+    "message": "시스템"
+  },
+  "light": {
+    "message": "밝게"
+  },
+  "dark": {
+    "message": "어둡게"
+  },
+  "direction": {
+    "message": "배치"
+  },
+  "column": {
+    "message": "세로"
+  },
+  "row": {
+    "message": "가로"
+  },
+  "shape": {
+    "message": "모양"
+  },
+  "circle": {
+    "message": "원형"
+  },
+  "square": {
+    "message": "둥근 사각형"
+  },
+  "shadow": {
+    "message": "그림자"
+  },
+  "locked": {
+    "message": "위치 고정"
+  },
+  "snap": {
+    "message": "좌우 가장자리에 맞추기"
+  },
+  "fade": {
+    "message": "3초 후 흐리게"
+  },
+  "readerOnly": {
+    "message": "/i/ 페이지에만 표시"
+  },
+  "sync": {
+    "message": "Chrome 동기화"
+  },
+  "syncHint": {
+    "message": "위치는 이 기기에만 저장됩니다. 동기화를 꺼도 클라우드 사본은 유지됩니다."
+  },
+  "useCloud": {
+    "message": "동기화된 설정으로 바꿀까요?"
+  },
+  "resetPosition": {
+    "message": "위치 초기화"
+  },
+  "backup": {
+    "message": "JSON 내보내기"
+  },
+  "restore": {
+    "message": "JSON 가져오기"
+  },
+  "reset": {
+    "message": "로컬 설정 초기화"
+  },
+  "saving": {
+    "message": "저장 중…"
+  },
+  "saved": {
+    "message": "저장됨"
+  },
+  "storageError": {
+    "message": "설정에 접근할 수 없습니다. 다시 시도하세요."
+  },
+  "duplicate": {
+    "message": "단축키가 중복됩니다."
+  },
+  "invalid": {
+    "message": "키 또는 설정 파일이 잘못되었습니다."
+  }
+}
