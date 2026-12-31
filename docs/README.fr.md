@@ -4,7 +4,14 @@
 
 Parcourez Feedly avec des boutons mobiles et des raccourcis personnalisés.
 
-![Boutons](fr.png)
+![Barre flottante sur une page de démonstration locale](toolbar-fr.png)
+
+<details>
+<summary>Réglages des boutons</summary>
+
+![Réglages des boutons](fr.png)
+
+</details>
 
 ## Installer la bêta
 

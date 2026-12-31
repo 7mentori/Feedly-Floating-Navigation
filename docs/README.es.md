@@ -4,7 +4,14 @@
 
 Explora Feedly con botones móviles y atajos personalizados.
 
-![Botones](es.png)
+![Barra flotante en una página de demostración local](toolbar-es.png)
+
+<details>
+<summary>Configuración de botones</summary>
+
+![Configuración de botones](es.png)
+
+</details>
 
 ## Instalar la beta
 

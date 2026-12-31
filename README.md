@@ -4,7 +4,14 @@
 
 Navigate Feedly with movable buttons, custom shortcuts and reading modes.
 
-![Buttons](docs/en.png)
+![Floating toolbar on a local demo page](docs/toolbar-en.png)
+
+<details>
+<summary>Button settings</summary>
+
+![Button settings](docs/en.png)
+
+</details>
 
 ## Install the beta
 

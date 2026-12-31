@@ -4,7 +4,14 @@
 
 이동식 버튼과 단축키로 Feedly를 탐색하세요.
 
-![버튼](ko.png)
+![로컬 데모 페이지의 플로팅 도구 모음](toolbar-ko.png)
+
+<details>
+<summary>버튼 설정</summary>
+
+![버튼 설정](ko.png)
+
+</details>
 
 ## 베타 설치
 

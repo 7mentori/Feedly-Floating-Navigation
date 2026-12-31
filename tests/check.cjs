@@ -55,7 +55,7 @@ test("all locale strings, placeholders and extension assets", () => {
     const path = require("node:path");
     const doc = locale === "en" ? "README.md" : "docs/README."+locale+".md";
     const links = [...fs.readFileSync(doc, "utf8").matchAll(/\]\((?!https:)([^)]+)\)/g)];
-    assert.equal(links.length,7);
+    assert.equal(links.length,8);
     for (const [,target] of links) assert.ok(fs.existsSync(path.resolve(path.dirname(doc),target)),target);
     const dict = require("../_locales/"+locale+"/messages.json");
     assert.deepEqual(Object.keys(dict).sort(),keys);

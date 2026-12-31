@@ -3,6 +3,48 @@ const { chromium } = require("playwright");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
+const hints = {
+  en: "Drag any button to move the toolbar.",
+  zh_TW: "拖曳任一按鈕，即可移動整組工具列。",
+  zh_CN: "拖动任一按钮即可移动整个工具栏。",
+  ja: "どのボタンをドラッグしてもツールバー全体が移動します。",
+  ko: "아무 버튼이나 끌어 도구 모음 전체를 이동하세요.",
+  fr: "Faites glisser un bouton pour déplacer la barre.",
+  es: "Arrastra cualquier botón para mover la barra.",
+};
+
+async function captureToolbar(page, locale) {
+  await page.setViewportSize({width:760,height:310});
+  await page.goto("https://local.test/i/demo?"+locale);
+  await page.setContent(`<!doctype html><style>
+    body { box-sizing:border-box; min-height:100vh; margin:0; padding:22px 34px; color:#153931; font:16px system-ui;
+      background:linear-gradient(112deg,#f1faf6,#bcdfd0); }
+    header { display:flex; align-items:center; gap:12px; height:30px; font-weight:700; font-size:21px; }
+    small { font-size:12px; color:#106547; letter-spacing:2px; }
+    main { margin-top:22px; width:620px; }
+    article { height:54px; display:flex; align-items:center; gap:16px; font-weight:600; }
+    article + article { box-shadow:inset 0 1px #18634826; }
+    article::after { content:""; height:1px; flex:1; border-top:1px dashed #568f7a; }
+    kbd { padding:5px 10px; border-radius:7px; background:#086847; color:white; font:bold 16px monospace; }
+    footer { margin-top:17px; color:#365f54; }
+  </style><header><small>DEMO</small><span></span></header><main></main><footer></footer>`);
+  await page.addStyleTag({path:"content.css"});
+  for (const path of ["settings.js","content.js"]) await page.addScriptTag({path});
+  await page.waitForSelector("#ffn-root button");
+  await page.evaluate(hint => {
+    document.querySelector("header span").textContent = chrome.i18n.getMessage("extensionName");
+    document.querySelector("footer").textContent = hint;
+    for (const button of document.querySelectorAll("#ffn-root button")) {
+      const row = document.createElement("article");
+      const key = document.createElement("kbd");
+      key.textContent = button.dataset.key.toUpperCase();
+      row.append(key,button.title.replace(/\s*[(（][A-Z][)）]$/, ""));
+      document.querySelector("main").append(row);
+    }
+  }, hints[locale]);
+  await page.screenshot({path:"docs/toolbar-"+locale+".png"});
+}
+
 (async () => {
   const browser = await chromium.launch({channel:"chrome", headless:true});
   try {
@@ -53,6 +95,10 @@ const assert = require("node:assert/strict");
       await page.click("#resetPosition");
       assert.ok(await page.evaluate(()=>document.body.scrollWidth<=390), locale);
       console.log("Popup OK",locale);
+      if (process.env.FFN_SCREENSHOTS || process.env.FFN_TOOLBAR) {
+        await captureToolbar(page,locale);
+        await page.setViewportSize({width:390,height:600});
+      }
     }
     await page.setViewportSize({width:1000,height:700});
     await page.goto("https://local.test/i/test");

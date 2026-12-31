@@ -4,7 +4,14 @@
 
 使用可拖动按钮、自定义快捷键和阅读模式浏览 Feedly。
 
-![按钮](zh_CN.png)
+![本地演示页面上的悬浮工具栏](toolbar-zh_CN.png)
+
+<details>
+<summary>按钮设置</summary>
+
+![按钮设置](zh_CN.png)
+
+</details>
 
 ## 安装测试版
 

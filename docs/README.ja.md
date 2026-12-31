@@ -4,7 +4,14 @@
 
 移動できるボタンとショートカットで Feedly を快適に閲覧できます。
 
-![ボタン](ja.png)
+![ローカルのデモページ上のフローティングツールバー](toolbar-ja.png)
+
+<details>
+<summary>ボタン設定</summary>
+
+![ボタン設定](ja.png)
+
+</details>
 
 ## ベータ版のインストール
 

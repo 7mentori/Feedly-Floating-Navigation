@@ -4,7 +4,14 @@
 
 使用可拖曳按鈕、自訂快捷鍵和閱讀模式瀏覽 Feedly。
 
-![按鈕](zh_TW.png)
+![浮動工具列在本機示範頁的畫面](toolbar-zh_TW.png)
+
+<details>
+<summary>按鈕設定</summary>
+
+![按鈕設定](zh_TW.png)
+
+</details>
 
 ## 安裝測試版
 
