@@ -1,4 +1,8 @@
 * text=auto
+.gitattributes text eol=lf
+*.cjs text eol=crlf
+*.yml text eol=lf
+*.py text eol=lf
 *.js text eol=crlf
 *.css text eol=crlf
 *.html text eol=crlf

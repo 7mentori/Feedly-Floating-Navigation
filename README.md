@@ -1,46 +1,29 @@
 # Feedly Floating Navigation
 
-A Chrome extension that adds three draggable, transparent circular buttons to Feedly.
+**English** · [繁體中文](docs/README.zh_TW.md) · [简体中文](docs/README.zh_CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md)
 
-## Features
+Navigate Feedly with movable buttons, custom shortcuts and reading modes.
 
-- Previous topic button (default: `K`)
-- Mark read / unread button (default: `M`)
-- Next topic button (default: `N`)
-- Customizable single-character keyboard shortcuts
-- Drag any button to move the entire button stack
-- Automatically remembers the button position and shortcut settings
-- Automatically displays Traditional Chinese or English based on Chrome's UI language
-- Unsupported languages fall back to English
-- Chrome Extension Manifest V3
+![Buttons](docs/en.png)
 
-## Installation
+## Install the beta
 
-1. Download and extract the ZIP package from GitHub Releases.
-2. Open `chrome://extensions/` in Chrome.
-3. Enable **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the extracted `Feedly-Floating-Navigation` folder containing `manifest.json`.
-6. Refresh the Feedly tab.
+Download the extension ZIP from [Releases](https://github.com/7mentori/Feedly-Floating-Navigation/releases), extract it, then open `chrome://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`. Reload Feedly. To update an unpacked copy, replace its extension files in the same directory and click Reload.
 
-## Usage
+## Using the toolbar
 
-- Click the top button for the previous topic (default: `K`).
-- Click the middle letter button to mark an item read / unread (default: `M`).
-- Click the bottom button for the next topic (default: `N`).
-- Press and drag any button to move the entire button stack. Its position is saved automatically.
-- Click the extension icon in Chrome's toolbar to customize all three shortcuts.
-- The letter shown on the middle button always reflects its current shortcut.
+Click a button to send its key. Drag any button to move the group. The extension menu lets you arrange 1–9 buttons using the handles or arrows. Choose a preset to replace the current list.
 
-## Localization
+| Preset | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| Classic · K M N | Open previous (K) | Read / unread (M) | Select next (N) |
+| Read · K M J | Open previous (K) | Read / unread (M) | Open next (J) |
+| Select · P M N | Select previous (P) | Read / unread (M) | Select next (N) |
 
-The extension uses Chrome's built-in i18n system:
+Preview size, spacing, layout, shape, theme and opacity. Advanced settings include a position lock, edge snapping, a three-second fade and an optional filter for `/i/` pages.
 
-- `zh_TW`: Traditional Chinese
-- `en`: English (default and fallback)
+## Data and compatibility
 
-The language follows Chrome's UI language. No manual language setting is required.
+Settings are local by default. Optional Chrome sync and JSON backups exclude position. Turning off sync keeps the remote copy. The interface follows Chrome’s language and falls back to English.
 
-## Notes
-
-The extension dispatches synthetic keyboard events so Feedly can handle actions using its own shortcut logic. Browser or website changes may affect how synthetic keyboard events are handled.
+Only [Feedly shortcuts](https://docs.feedly.com/docs/personalization-reading-experience) work. A custom key sends that key without remapping Feedly. Website changes or input focus can prevent actions. If a button stops working, try the physical key and press `?` in Feedly.
